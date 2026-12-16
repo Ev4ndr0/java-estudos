@@ -1,11 +1,11 @@
 package semana1.terca;
 
 /**
- * Terça — enum com atributos e métodos, usando os planos reais de uma
- * loja de assinatura: preço mensal em centavos e limite de PDVs.
+ * Terça — enum com atributos e métodos, usando os planos reais de uma loja de
+ * assinatura: preço mensal em centavos e limite de PDVs.
  *
- * As constantes já estão declaradas para o projeto compilar desde o
- * primeiro dia; os métodos são o exercício.
+ * As constantes já estão declaradas para o projeto compilar desde o primeiro
+ * dia; os métodos são o exercício.
  */
 public enum Plano {
 
@@ -22,14 +22,14 @@ public enum Plano {
     }
 
     public long precoMensalCentavos() {
-        throw new UnsupportedOperationException("TODO terça: precoMensalCentavos()");
+        return precoMensalCentavos;
     }
 
     public int limitePdvs() {
-        throw new UnsupportedOperationException("TODO terça: limitePdvs()");
+        return limitePdvs;
     }
 
     public long precoAnualCentavos() {
-        throw new UnsupportedOperationException("TODO terça: precoAnualCentavos() = mensal * 12");
+        return precoMensalCentavos * 12;
     }
 }
