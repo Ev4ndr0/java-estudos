@@ -13,8 +13,7 @@ public class ProdutoPromocional implements Descontavel {
     private final long precoCentavos;
 
     public ProdutoPromocional(long precoCentavos, int percentualDesconto) {
-        this.precoCentavos = precoCentavos * (100 - percentualDesconto / 100);
-
+        this.precoCentavos = precoCentavos * (100 - percentualDesconto) / 100;
     }
 
     @Override
