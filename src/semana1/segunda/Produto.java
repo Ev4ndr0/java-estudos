@@ -3,30 +3,46 @@ package semana1.segunda;
 /**
  * Segunda — encapsulamento de verdade.
  *
- * Regras:
- * - campos privados: nome, precoCentavos, estoqueMinimo;
- * - o construtor rejeita nome vazio/nulo e preço negativo com
- *   IllegalArgumentException (a entidade valida, não confia em quem chama);
- * - abaixoDoMinimo(estoqueAtual) diz se o estoque caiu abaixo do mínimo.
+ * Regras: - campos privados: nome, precoCentavos, estoqueMinimo; - o construtor
+ * rejeita nome vazio/nulo e preço negativo com IllegalArgumentException (a
+ * entidade valida, não confia em quem chama); - abaixoDoMinimo(estoqueAtual)
+ * diz se o estoque caiu abaixo do mínimo.
  */
 public class Produto {
 
     // TODO: declare os três campos privados.
+    private String nome;
+    private long precoCentavos;
+    private int estoqueMinimo;
 
     public Produto(String nome, long precoCentavos, int estoqueMinimo) {
         // TODO: valide e atribua.
-        throw new UnsupportedOperationException("TODO segunda: construtor do Produto");
+
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome não pode ser nulo ou vazio");
+        }
+        if (precoCentavos < 0) {
+            throw new IllegalArgumentException("Preço não pode ser negativo");
+        }
+
+        if (estoqueMinimo < 0) {
+            throw new IllegalArgumentException("Estoque mínimo não pode ser negativo");
+        }
+
+        this.nome = nome;
+        this.precoCentavos = precoCentavos;
+        this.estoqueMinimo = estoqueMinimo;
     }
 
     public String nome() {
-        throw new UnsupportedOperationException("TODO segunda: nome()");
+        return nome;
     }
 
     public long precoCentavos() {
-        throw new UnsupportedOperationException("TODO segunda: precoCentavos()");
+        return precoCentavos;
     }
 
     public boolean abaixoDoMinimo(int estoqueAtual) {
-        throw new UnsupportedOperationException("TODO segunda: abaixoDoMinimo()");
+        return estoqueAtual < this.estoqueMinimo;
     }
 }
