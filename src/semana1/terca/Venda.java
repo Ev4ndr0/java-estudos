@@ -1,32 +1,35 @@
 package semana1.terca;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-/**
- * Terça, bloco 2 — modelar o domínio da loja.
- *
- * - ItemVenda: produto + quantidade, com subtotalCentavos();
- * - Venda: lista de itens, totalCentavos(), e a regra "venda sem itens
- *   não fecha" (fechar() lança IllegalStateException se estiver vazia).
- *
- * Critério de pronto: o total bate com o cálculo manual e nenhum campo
- * público mutável sobrou no código.
- */
 public class Venda {
 
+    private final List<ItemVenda> itens = new ArrayList<>();
+
     public void adicionar(ItemVenda item) {
-        throw new UnsupportedOperationException("TODO terça: adicionar()");
+        if (item == null) {
+            throw new IllegalArgumentException("Item não pode ser nulo");
+        }
+        itens.add(item);
     }
 
     public long totalCentavos() {
-        throw new UnsupportedOperationException("TODO terça: totalCentavos()");
+        long total = 0;
+        for (ItemVenda item : itens) {
+            total += item.subtotalCentavos();
+        }
+        return total;
     }
 
     public void fechar() {
-        throw new UnsupportedOperationException("TODO terça: fechar()");
+        if (itens.isEmpty()) {
+            throw new IllegalStateException("Venda sem itens não pode ser fechada");
+        }
     }
 
     public List<ItemVenda> itens() {
-        throw new UnsupportedOperationException("TODO terça: itens()");
+        return Collections.unmodifiableList(itens);
     }
 }
