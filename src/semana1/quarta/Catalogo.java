@@ -15,10 +15,16 @@ import java.util.Set;
 public class Catalogo {
 
     public Set<String> nomesUnicos(List<String> nomes) {
-        throw new UnsupportedOperationException("TODO quarta: nomesUnicos()");
+
+        return nomes.stream()
+                .map(String::toLowerCase)
+                .map(String::trim)
+                .collect(java.util.stream.Collectors.toSet());
     }
 
     public List<Long> acimaDoPreco(List<Long> precosCentavos, long minimoCentavos) {
-        throw new UnsupportedOperationException("TODO quarta: acimaDoPreco()");
+        return precosCentavos.stream()
+                .filter(preco -> preco >= minimoCentavos)
+                .toList();
     }
 }
