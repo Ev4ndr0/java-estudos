@@ -10,15 +10,26 @@ package semana1.segunda;
  */
 public class ProdutoPromocional implements Descontavel {
 
-    private final long precoCentavos;
+    private long precoCentavos;
+    private int percentualDesconto;
 
     public ProdutoPromocional(long precoCentavos, int percentualDesconto) {
-        this.precoCentavos = precoCentavos * (100 - percentualDesconto) / 100;
+        if (precoCentavos < 0) {
+            throw new IllegalArgumentException("Preço não pode ser negativo");
+        }
+
+        if (percentualDesconto < 0 || percentualDesconto > 100) {
+            throw new IllegalArgumentException("Percentual de desconto deve estar entre 0 e 100");
+        }
+
+        this.precoCentavos = precoCentavos;
+        this.percentualDesconto = percentualDesconto;
+
     }
 
     @Override
     public long precoFinalCentavos() {
-        return this.precoCentavos;
+        return this.precoCentavos = precoCentavos * (100 - percentualDesconto) / 100;
 
     }
 }

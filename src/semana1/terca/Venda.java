@@ -7,10 +7,11 @@ import java.util.List;
 public class Venda {
 
     private final List<ItemVenda> itens = new ArrayList<>();
+    private boolean fechada = false;
 
     public void adicionar(ItemVenda item) {
-        if (item == null) {
-            throw new IllegalArgumentException("Item não pode ser nulo");
+        if (fechada) {
+            throw new IllegalStateException("Venda fechada");
         }
         itens.add(item);
     }
@@ -24,9 +25,13 @@ public class Venda {
     }
 
     public void fechar() {
-        if (itens.isEmpty()) {
-            throw new IllegalStateException("Venda sem itens não pode ser fechada");
+        if (fechada) {
+            throw new IllegalStateException("Venda já fechada");
         }
+        if (itens.isEmpty()) {
+            throw new IllegalStateException("Venda vazia");
+        }
+        fechada = true;
     }
 
     public List<ItemVenda> itens() {

@@ -32,4 +32,8 @@ public enum Plano {
     public long precoAnualCentavos() {
         return precoMensalCentavos * 12;
     }
+
+    public boolean cabePdvs(int quantidade) {
+        return quantidade <= limitePdvs;
+    }
 }
