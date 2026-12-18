@@ -1,5 +1,10 @@
 package semana1.sexta;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Sexta — estoque em memória com Map (SKU -> quantidade).
  *
@@ -11,19 +16,49 @@ package semana1.sexta;
  */
 public class EstoqueMemoria {
 
+    private final Map<String, Integer> saldos = new HashMap<>();
+
     public void registrar(String sku, int quantidade) {
-        throw new UnsupportedOperationException("TODO sexta: registrar()");
+        if (quantidade < 0) {
+            throw new IllegalArgumentException("Quantidade não pode ser negativa");
+        }
+
+        if (sku == null || sku.isEmpty()) {
+            throw new IllegalArgumentException("SKU não pode ser nulo ou vazio");
+        }
+
+        this.saldos.put(sku, saldos.getOrDefault(sku, 0) + quantidade);
+
     }
 
     public void baixar(String sku, int quantidade) {
-        throw new UnsupportedOperationException("TODO sexta: baixar()");
+        if (quantidade < 0) {
+            throw new IllegalArgumentException("Quantidade não pode ser negativa");
+        }
+
+        if (sku == null || sku.isEmpty()) {
+            throw new IllegalArgumentException("SKU não pode ser nulo ou vazio");
+        }
+
+        int saldoAtual = saldos.getOrDefault(sku, 0);
+        if (saldoAtual < quantidade) {
+            throw new IllegalStateException("Saldo insuficiente para baixar a quantidade solicitada");
+        }
+
+        saldos.put(sku, saldoAtual - quantidade);
     }
 
     public int saldo(String sku) {
-        throw new UnsupportedOperationException("TODO sexta: saldo()");
+        return saldos.getOrDefault(sku, 0);
     }
 
     public java.util.List<String> esgotados() {
-        throw new UnsupportedOperationException("TODO sexta: esgotados()");
+        List<String> esgotados = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : saldos.entrySet()) {
+            if (entry.getValue() == 0) {
+                esgotados.add(entry.getKey());
+            }
+        }
+        return esgotados.stream().sorted().toList();
     }
 }
