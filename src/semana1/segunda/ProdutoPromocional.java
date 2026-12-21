@@ -10,8 +10,8 @@ package semana1.segunda;
  */
 public class ProdutoPromocional implements Descontavel {
 
-    private long precoCentavos;
-    private int percentualDesconto;
+    private final long precoCentavos;
+    private final int percentualDesconto;
 
     public ProdutoPromocional(long precoCentavos, int percentualDesconto) {
         if (precoCentavos < 0) {
@@ -29,7 +29,7 @@ public class ProdutoPromocional implements Descontavel {
 
     @Override
     public long precoFinalCentavos() {
-        return this.precoCentavos = precoCentavos * (100 - percentualDesconto) / 100;
+        return precoCentavos * (100 - percentualDesconto) / 100;
 
     }
 }
