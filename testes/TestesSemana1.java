@@ -1,8 +1,8 @@
 package testes;
 
 /**
- * Testes da Semana 1, sem framework: rode e veja o que já passa.
- * Cada linha [OK] é um exercício vencido; [FALTA] mostra o próximo passo.
+ * Testes da Semana 1, sem framework: rode e veja o que já passa. Cada linha
+ * [OK] é um exercício vencido; [FALTA] mostra o próximo passo.
  */
 public class TestesSemana1 {
 

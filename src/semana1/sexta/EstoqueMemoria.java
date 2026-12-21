@@ -28,7 +28,7 @@ public class EstoqueMemoria {
             throw new IllegalArgumentException("SKU não pode ser nulo ou vazio");
         }
 
-        this.saldos.put(chave, saldos.getOrDefault(chave, 0) + quantidade);
+        this.saldos.merge(chave, quantidade, Integer::sum);
 
     }
 
@@ -57,9 +57,9 @@ public class EstoqueMemoria {
         saldos.put(chave, saldoAtual - quantidade);
     }
 
-    public int saldo(String sku, int quantidade) {
+    public int saldo(String sku) {
         String chave = normalizar(sku);
-        return saldos.merge(chave, quantidade, Integer::sum);
+        return saldos.getOrDefault(chave, 0);
     }
 
     public java.util.List<String> esgotados() {
