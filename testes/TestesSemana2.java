@@ -1,16 +1,15 @@
 package testes;
 
 /**
- * Testes da segunda da Semana 2 (Aula 5 — Streams), no mesmo estilo dos
- * testes anteriores: rode e veja o que já passa.
+ * Testes da segunda da Semana 2 (Aula 5 — Streams), no mesmo estilo dos testes
+ * anteriores: rode e veja o que já passa.
  *
- * Como usar:
- * 1. Copie este arquivo para a pasta testes/ do repositório.
- * 2. Os testes chamam totalItens() e a classe semana2.segunda.VendasDia:
- *    enquanto não existirem, o erro "cannot find symbol" é o exercício
- *    chamando. Crie os métodos retornando 0, veja o [FALHA], implemente.
- * 3. Meta da noite: todos [OK] aqui, os 6 [OK] do TestesConsolidacao e
- *    os 10 [OK] do TestesSemana1 continuando verdes.
+ * Como usar: 1. Copie este arquivo para a pasta testes/ do repositório. 2. Os
+ * testes chamam totalItens() e a classe semana2.segunda.VendasDia: enquanto não
+ * existirem, o erro "cannot find symbol" é o exercício chamando. Crie os
+ * métodos retornando 0, veja o [FALHA], implemente. 3. Meta da noite: todos
+ * [OK] aqui, os 6 [OK] do TestesConsolidacao e os 10 [OK] do TestesSemana1
+ * continuando verdes.
  */
 public class TestesSemana2 {
 

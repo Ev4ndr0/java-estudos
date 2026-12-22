@@ -24,17 +24,13 @@ public class EstoqueMemoria {
             throw new IllegalArgumentException("Quantidade não pode ser negativa");
         }
 
-        if (chave == null || chave.isBlank()) {
-            throw new IllegalArgumentException("SKU não pode ser nulo ou vazio");
-        }
-
         this.saldos.merge(chave, quantidade, Integer::sum);
 
     }
 
-    public String normalizar(String sku) {
-        if (sku == null) {
-            throw new IllegalArgumentException("SKU não pode ser nulo");
+    private String normalizar(String sku) {
+        if (sku == null || sku.isBlank()) {
+            throw new IllegalArgumentException("SKU não pode ser nulo ou vazio");
         }
         return sku.strip().toUpperCase(Locale.ROOT);
     }
@@ -43,10 +39,6 @@ public class EstoqueMemoria {
         String chave = normalizar(sku);
         if (quantidade < 0) {
             throw new IllegalArgumentException("Quantidade não pode ser negativa");
-        }
-
-        if (chave == null || chave.isBlank()) {
-            throw new IllegalArgumentException("SKU não pode ser nulo ou vazio");
         }
 
         int saldoAtual = saldos.getOrDefault(chave, 0);
@@ -63,12 +55,14 @@ public class EstoqueMemoria {
     }
 
     public java.util.List<String> esgotados() {
-        List<String> esgotados = new ArrayList<>();
-        for (Map.Entry<String, Integer> entry : saldos.entrySet()) {
-            if (entry.getValue() == 0) {
-                esgotados.add(entry.getKey());
-            }
-        }
-        return esgotados.stream().sorted().toList();
+        return saldos.entrySet().stream()
+                .filter(entry -> entry.getValue() == 0)
+                .map(Map.Entry::getKey)
+                .sorted()
+                .toList();
+    }
+
+    public int totalItens() {
+        return saldos.values().stream().mapToInt(Integer::intValue).sum();
     }
 }
