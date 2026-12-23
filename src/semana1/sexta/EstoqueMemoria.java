@@ -1,10 +1,9 @@
 package semana1.sexta;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import semana2.terca.SaldoInsuficienteException;
 
 /**
  * Sexta — estoque em memória com Map (SKU -> quantidade).
@@ -40,10 +39,13 @@ public class EstoqueMemoria {
         if (quantidade < 0) {
             throw new IllegalArgumentException("Quantidade não pode ser negativa");
         }
+        if (quantidade == 0) {
+            return;
+        }
 
         int saldoAtual = saldos.getOrDefault(chave, 0);
         if (saldoAtual < quantidade) {
-            throw new IllegalStateException("Saldo insuficiente para baixar a quantidade solicitada");
+            throw new SaldoInsuficienteException(chave, saldoAtual, quantidade);
         }
 
         saldos.put(chave, saldoAtual - quantidade);
