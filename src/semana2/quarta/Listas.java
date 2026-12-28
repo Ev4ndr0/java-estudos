@@ -1,6 +1,7 @@
 package semana2.quarta;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Listas {
 
@@ -19,9 +20,7 @@ public class Listas {
     }
 
     public static <T extends Comparable<? super T>> T maior(List<T> lista) {
-        if (lista == null) {
-            throw new NullPointerException("lista vazia ou nula");
-        }
+        Objects.requireNonNull(lista, "lista não pode ser nula");
         if (lista.isEmpty()) {
             throw new IllegalArgumentException("lista vazia ou nula");
         }
