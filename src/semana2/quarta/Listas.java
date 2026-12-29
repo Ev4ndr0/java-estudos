@@ -34,11 +34,12 @@ public class Listas {
     }
 
     public static Long somarCentavos(List<? extends Number> lista) {
-        int soma = 0;
+        Objects.requireNonNull(lista, "lista não pode ser nula");
+        long soma = 0;
         for (Number item : lista) {
-            soma += item.intValue();
+            soma += item.longValue();
         }
-        return (long) soma;
+        return soma;
     }
 
     public static <T> T primeiroOuPadrao(List<T> lista, T padrao) {
