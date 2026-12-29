@@ -62,10 +62,10 @@ public class TestesMeus {
             }
         });
 
-        verifica("meus: somarCentavos aceita Integer e Long", () -> {
+        verifica("meus: somarCentavos", () -> {
             igual(6000000000L,
                     semana2.quarta.Listas.somarCentavos(java.util.List.of(3000000000L, 3000000000L)),
-                    "2490 + 890 em Integer");
+                    "3000000000L + 3000000000L em Long");
         });
     }
 }
