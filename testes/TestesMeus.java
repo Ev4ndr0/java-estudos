@@ -55,7 +55,7 @@ public class TestesMeus {
         verifica("meus: VendasDia.totalAPartirDe lança exceção para lista nula", () -> {
             try {
                 semana2.segunda.VendasDia.totalAPartirDe(null, 1000);
-                throw new AssertionError("totalAPartirDe devia lançar IllegalArgumentException");
+                throw new AssertionError("totalAPartirDe devia lançar NullPointerException");
             } catch (NullPointerException e) {
                 verdade(e.getMessage() != null && e.getMessage().contains("vendas"),
                         "mensagem cita vendas, veio: " + e.getMessage());
