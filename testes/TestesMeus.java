@@ -50,6 +50,7 @@ public class TestesMeus {
         verifica("meus: Teste de preço final de ProdutoPromocional", () -> {
             var produto = new semana1.segunda.ProdutoPromocional(10000, 10);
             igual(9000, produto.precoFinalCentavos(), "preço final de ProdutoPromocional com 10% de desconto");
+            igual(9000, produto.precoFinalCentavos(), "preço final de ProdutoPromocional com 10% de desconto");
         });
 
         verifica("meus: VendasDia.totalAPartirDe lança exceção para lista nula", () -> {
