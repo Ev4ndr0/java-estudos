@@ -2,7 +2,9 @@ package br.estoque.estoque_api;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
 
+@RestController
 public class EstoqueController {
 
     private final EstoqueService estoqueService;
